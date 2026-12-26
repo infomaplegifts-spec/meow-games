@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'">
+<title>L’atelier de Méo · Meow Games</title>
+<style>
+@font-face{font-family:Jost;src:url(@normal@)}@font-face{font-family:Jost;src:url(@bold@);font-weight:bold}
+*{box-sizing:border-box}body{margin:0;background:#061421;color:#fff2d6;font:16px Jost,system-ui,sans-serif}
+button,select,input{font:inherit;cursor:pointer;accent-color:#f7bf62}
+button,select{color:inherit;background:#112c3f;border:1px solid #395366;padding:11px 16px;border-radius:9px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#ecc275;color:#ffe7a3}
+header,main,footer{width:min(1150px,92vw);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:86px;border-bottom:1px solid #264153}
+header img{width:138px}header span,.tag,footer{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#b6ccdc}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,82px);padding:32px 0;align-items:center}
+figure{position:relative;margin:0;border:1px solid #356070;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 48% 54%,#216375,#0b273e 62%,#081927)}
+figure.check{background:repeating-conic-gradient(#173347 0 25%,#102738 0 50%) 0 /32px 32px}
+figure:before{content:'';position:absolute;inset:13%;border-radius:50%;border:1px solid #77c2c650;box-shadow:0 0 0 22px #62bdbc08,0 0 0 23px #62bdbc35,0 0 0 66px #62bdbc08,0 0 0 67px #62bdbc18}
+#stage{display:block;position:relative;width:100%;height:clamp(460px,73vh,810px);filter:drop-shadow(0 17px 15px #010a1570)}
+figcaption{position:absolute;bottom:15px;left:20px;font-size:13px;letter-spacing:.1em;color:#ffda8e}
+#bg{position:absolute;right:15px;top:15px;line-height:1;background:#041627;z-index:3}
+h1{font:normal clamp(36px,4.3vw,64px)/1.08 Georgia,serif;margin:8px 0 12px;letter-spacing:-.052em}
+p{color:#bfd0dd;margin:0 0 16px;line-height:1.5}
+.tag{color:#7de6dc;font-weight:bold}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0}
+.options button{display:flex;align-items:center;gap:10px;justify-content:flex-start}
+.options i{height:15px;width:15px;border-radius:50%;box-shadow:0 0 0 1px #ffe0a5}
+.options button[aria-pressed=true]{background:#203948}
+.row{margin:12px 0}.row label{flex:1}
+.row select{width:62%;padding:8px 12px}
+input[type=color]{background:none;border:0;width:56px;height:35px;vertical-align:middle}input[type=range]{width:50%}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
+#save{background:linear-gradient(#ffe699,#efb661);color:#2b1b09;font-weight:bold;border-color:#ffd588}
+#state{font-size:14px;color:#9bded4;display:block;min-height:1.4em;margin:10px 0 0}
+details{border-block:1px solid #2b4554;padding:12px 0}
+summary{cursor:pointer;color:#f7d496}small{color:#bcd2df}
+input[type=file]{max-width:100%;font-size:14px;margin:10px 0}
+footer{padding:0 0 22px;font-size:10px}
+@media(max-width:770px){header{height:62px}header img{width:100px}header span{font-size:10px}main{display:flex;flex-direction:column;gap:21px;padding:17px 0}main>*{width:100%}#stage{height:44vh;min-height:280px}h1{font-size:40px}.options{margin:12px 0}.actions button{padding:12px 4px}.options button{font-size:14px;padding:11px 7px}footer{letter-spacing:.1em}}
+</style></head><body>
+<header><img alt="Meow Games" src="@brand@"><span>Studio de création &nbsp; / &nbsp; 02</span></header>
+<main><figure id="preview"><button id="bg" type="button" title="Changer le fond" aria-label="Fond quadrillé" aria-pressed="false">▦</button>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 -155 1086 1648" width="1086" height="1648">
+<defs id="palette"></defs>
+<image id="base" width="1086" height="1448" href="@neutral@"/>
+<g id="jacket"></g><g id="hat"></g><g id="extra"></g></svg>
+<figcaption id="caption">MÉO &nbsp; / &nbsp; 01</figcaption></figure>
+<section><span class="tag">Personnage du studio</span><h1>L’atelier de Méo</h1>
+<p>Choisis un univers, puis combine les pièces et les couleurs. Les vêtements et le pelage restent sur des calques séparés.</p>
+<div id="themes" class="options"></div>
+<div class="row"><label for="head">Coiffe</label><select id="head"><option>Aucune</option><option>Casquette étoilée</option><option>Lunettes d’aviateur</option><option>Couronne astrale</option></select></div>
+<div class="row"><label for="body">Tenue</label><select id="body"><option>Aucune</option><option>Gilet de chef de bord</option><option>Écharpe de pilote</option><option>Médaillon de lune</option></select></div>
+<div class="row"><label>Tissu <input id="cloth" type="color" value="#102f44"></label><label>Garniture <input id="trim" type="color" value="#f4bb54"></label></div>
+<details><summary>Ajouter un accessoire personnel</summary>
+<input id="add" type="file" accept="image/png,image/webp">
+<div class="row"><label for="x">Horizontal</label><input type="range" id="x" min="-600" max="1200" value="242"></div>
+<div class="row"><label for="y">Vertical</label><input type="range" id="y" min="-450" max="1400" value="515"></div>
+<div class="row"><label for="w">Largeur</label><input type="range" id="w" min="40" max="1300" value="540"></div>
+<button id="clear">Retirer</button> <small>PNG ou WebP transparent, 6 Mo maximum.</small></details>
+<div class="actions"><button id="save">Exporter en PNG</button><button id="vector">SVG à calques</button></div>
+<output id="state">Fond transparent · 1 086 × 1 648 px</output></section></main>
+<footer><span>Meow Games &nbsp; · &nbsp; Méo</span><span>Traitement local et hors ligne</span></footer>
+<script>
+const el=k=>document.getElementById(k),names=['Neutre','Moonlight Express','Aviateur','Roi de la nuit'];
+const schemes=[['#253547','#efb450'],['#072439','#ffc667'],['#982d26','#eeae48'],['#452265','#7cf6e7']];
+const isColour=s=>/^#[0-9a-f]{6}$/i.test(s);
+function tint(s,p){return '#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(s.slice(i,i+2),16)+p)).toString(16).padStart(2,'0')).join('')}
+function gradient(id,s,dir){return '<linearGradient id="'+id+'" x2="'+dir+'" y2="1">'+[-18,26,3,-14,-50].map((p,i)=>'<stop offset="'+(i/4)+'" stop-color="'+tint(s,p)+'"/>').join('')+'</linearGradient>'}
+let photo=null;
+function update(){
+ const c=el('cloth').value,g=el('trim').value;
+ if(!isColour(c)||!isColour(g))return;
+ const h=el('head').selectedIndex,b=el('body').selectedIndex;
+ [...el('themes').children].forEach((e,i)=>e.setAttribute('aria-pressed',String(h===i&&b===i)));
+ el('caption').textContent='MÉO  /  '+(h===b?names[h].toUpperCase():'SUR MESURE');
+ el('palette').innerHTML=gradient('fabric',c,.45)+gradient('metal',g,.26)+
+ '<linearGradient id="lens" x2="0.8" y2="1"><stop stop-color="#011735"/><stop offset=".36" stop-color="#38879c"/><stop offset=".4" stop-color="#a3fff0"/><stop offset=".46" stop-color="#20708e"/><stop offset="1" stop-color="#102748"/></linearGradient>'+
+ '<path id="star" d="M0 -50 10 -10 49 0 10 10 0 50 -10 10 -49 0 -10 -10Z" fill="url(#metal)" stroke="#fff0ad" stroke-width="2"/>';
+ const gold='url(#metal)',fabric='url(#fabric)';
+ const wrap='<g stroke="'+gold+'" stroke-width="9" stroke-linejoin="round" fill="'+fabric+'">';
+ const jackets=['',
+ wrap+'<path d="M403 535 Q360 537 306 596 Q376 649 340 792 L272 945 418 1035 512 945 606 1035 755 949 687 801 Q646 650 712 596 Q667 544 607 535 L512 675Z"/>'+
+ '<path d="M403 535 353 601 425 620 395 666 512 752 627 666 598 620 667 601 607 535 512 668Z"/>'+
+ '<path d="M512 746V947M317 918L430 872M593 872L709 918" fill="none"/><circle cx="475" cy="802" r="12" fill="'+gold+'"/><circle cx="475" cy="879" r="12" fill="'+gold+'"/><use href="#star" x="512" y="670"/></g>',
+ wrap+'<path d="M421 615 Q438 787 323 881 L290 829 228 834 Q347 746 339 589Z"/><path d="M328 545 Q502 618 686 544 L714 625 Q513 732 301 619Z"/><path d="M353 589 Q486 655 635 592M289 799 L348 851" stroke-width="7" fill="none"/><rect x="347" y="555" rx="32" width="121" height="109" transform="rotate(14 407 609)"/><use href="#star" transform="translate(410 608) scale(.72)"/></g>',
+ wrap+'<path d="M351 552 Q512 631 674 552 L690 611 Q510 714 332 611Z"/><path fill="none" d="M358 598 514 756 666 598"/><circle cx="514" cy="757" r="87"/><circle cx="514" cy="757" r="68" stroke-width="3"/><path d="M498 707 A53 53 0 1 0 551 789 A48 48 0 0 1 498 707" fill="'+gold+'" stroke="none"/><use href="#star" transform="translate(533 735) scale(.52)"/></g>'];
+ const hats=['',wrap+'<path d="M321 114 Q216 32 340 -26 Q512 -124 683 -29 Q821 29 697 114 L683 159 Q512 116 340 159Z"/>'+
+ '<path d="M326 111Q510 65 695 111L682 151Q512 117 340 151Z" fill="#03101b"/><path d="M337 153 Q508 119 685 153 655 204 511 195 360 205 337 153" fill="#111827"/><path d="M365 30 488 60 371 51M655 30 535 60 647 51" stroke-width="11"/><use href="#star" transform="translate(512 49) scale(1.12)"/></g>',
+ wrap+'<path d="M268 73 Q521 28 753 75 L768 137 Q500 94 249 137Z"/><rect x="307" y="32" width="171" height="122" rx="55" transform="rotate(7 390 90)" fill="url(#lens)" stroke-width="17"/><rect x="544" y="32" width="171" height="122" rx="55" transform="rotate(-7 630 90)" fill="url(#lens)" stroke-width="17"/><path d="M477 91 Q511 61 544 91" fill="none" stroke-width="19"/></g>',
+ wrap+'<path d="M342 132 311 -28 419 41 511 -97 597 40 712 -26 676 132 Q511 89 342 132Z"/><path d="M344 97Q521 60 681 97" fill="none"/><use href="#star" x="511" y="22"/><circle cx="313" cy="-30" r="15" fill="'+gold+'"/><circle cx="712" cy="-28" r="15" fill="'+gold+'"/><circle cx="511" cy="-99" r="15" fill="'+gold+'"/></g>'];
+ el('hat').innerHTML=hats[h];el('jacket').innerHTML=jackets[b];
+ el('extra').replaceChildren();
+ if(photo){const image=document.createElementNS('http://www.w3.org/2000/svg','image');
+  for(const [k,v] of Object.entries({href:photo.src,x:el('x').value,y:el('y').value,width:el('w').value,height:el('w').value*photo.height/photo.width}))image.setAttribute(k,v);
+  el('extra').append(image)}
+}
+function set(i){el('head').selectedIndex=i;el('body').selectedIndex=i;el('cloth').value=schemes[i][0];el('trim').value=schemes[i][1];if(i===0){photo=null;el('add').value=''}update()}
+names.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<i style="background:'+schemes[i][0]+'"></i>'+s;b.onclick=()=>set(i);el('themes').append(b)});
+document.querySelectorAll('input:not([type=file]),select').forEach(node=>node.oninput=update);
+el('bg').onclick=()=>el('bg').setAttribute('aria-pressed',String(el('preview').classList.toggle('check')));
+el('clear').onclick=()=>{photo=null;el('add').value='';update()};
+el('add').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!['image/webp','image/png'].includes(file.type)||file.size>6000000){el('state').textContent='Choisis un PNG ou WebP de moins de 6 Mo.';return}
+ const reader=new FileReader();
+ reader.onload=async()=>{const im=new Image();im.src=reader.result;try{await im.decode();photo=im;update();el('state').textContent='Accessoire chargé.'}catch{el('state').textContent='Image illisible.'}};
+ reader.readAsDataURL(file);
+};
+function download(blob,ext){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='Meo-'+el('head').selectedIndex+'-'+el('body').selectedIndex+'.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),12000);el('state').textContent='Export créé • '+a.download;
+}
+function source(){return new Blob([new XMLSerializer().serializeToString(el('stage'))],{type:'image/svg+xml;charset=utf-8'})}
+el('vector').onclick=()=>download(source(),'svg');
+el('save').onclick=async()=>{
+ const img=new Image(),link=URL.createObjectURL(source());img.src=link;
+ try{await img.decode();const c=document.createElement('canvas');c.width=1086;c.height=1648;c.getContext('2d').drawImage(img,0,0);c.toBlob(blob=>download(blob,'png'))}
+ catch{el('state').textContent='Export PNG indisponible. Utilise le SVG.'}finally{URL.revokeObjectURL(link)}
+};
+set(0);
+</script></body></html>

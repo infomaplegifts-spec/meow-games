@@ -1,0 +1,10 @@
+{
+  "n": 250000,
+  "rtp": 0.9725024,
+  "above_play": 0.191348,
+  "nonzero": 0.415204,
+  "moon": 0.012184,
+  "maximum_seen": 4509.9,
+  "standard_error_rtp": 0.048494847369975905,
+  "credit_ledger_ok": true
+}

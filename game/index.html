@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061727"><meta name="referrer" content="no-referrer">
+<script>
+/* Legacy Chromium headless builds can crash when decoding web fonts. */
+if(/(?:Headless)?Chrome\/(?:[0-9]{1,2}|1[0-2][0-9]|13[0-3])\./.test(navigator.userAgent))
+  document.documentElement.classList.add('system-font');
+</script>
+<title>Moonlight Express · Meow Games</title>
+<link rel="icon" href="art/mark.svg"><link rel="stylesheet" href="game.css">
+</head>
+<body class="home">
+<div class="world" aria-hidden="true"><div class="light"></div><div class="mist"></div></div>
+<canvas id="night" aria-hidden="true"></canvas>
+<button id="meo" aria-label="Méo" class="actor"><img alt="" draggable="false" src="art/pose0.webp" hidden><img alt="" draggable="false" src="art/pose1.webp" hidden><img alt="" draggable="false" src="art/pose2.webp" hidden><img alt="" draggable="false" src="art/pose3.webp" hidden><img alt="" draggable="false" src="art/pose4.webp" hidden><img alt="" draggable="false" src="art/pose5.webp" hidden><img alt="" draggable="false" src="art/pose6.webp" hidden><img alt="" draggable="false" src="art/pose7.webp" hidden></button>
+<header>
+ <button id="brand"><img alt="Meow Games" src="art/studio.svg"></button>
+ <nav><span id="mode"></span><button id="lang" class="orb"></button><button id="sound" class="orb"></button><button id="info" class="orb"></button></nav>
+</header>
+<main id="cover">
+ <div class="eyebrow" id="intro"></div>
+ <img class="title" src="art/title.webp" alt="Moonlight Express">
+ <div id="subtitle"></div>
+ <button id="start" class="gold" disabled></button>
+ <button id="showcase" hidden></button>
+</main>
+<div id="foot"></div>
+<main id="machine" hidden>
+ <img class="title" src="art/title.webp" alt="Moonlight Express">
+ <div id="frame">
+  <i class="grill tl"></i><i class="grill tr"></i><i class="grill bl"></i><i class="grill br"></i>
+  <div id="window"><div id="line"></div><div id="grid"></div><div id="bonus" hidden></div></div>
+  <div id="signal"><b id="factor">×2</b></div>
+  <div id="pass" hidden></div>
+  <div id="flag" hidden></div>
+ </div>
+ <div id="strip" role="status" aria-live="polite"></div>
+</main>
+<section id="console" hidden>
+ <div id="toolbar">
+  <button id="records" class="orb"></button>
+  <div class="amount" id="funds"><span id="balLabel"></span><b id="bal"></b></div>
+  <div class="amount" id="earn"><span id="winLabel"></span><b id="win"></b></div>
+  <div id="selector">
+   <button id="minus" class="orb"></button>
+   <button class="amount" id="unit"><span id="betLabel"></span><b id="bet"></b></button>
+   <button id="plus" class="orb"></button>
+  </div>
+  <button id="spin"></button>
+  <button id="speed" class="orb"></button>
+ </div>
+ <div id="details"></div>
+</section>
+<section id="film" hidden aria-live="polite">
+ <div id="vista"></div><canvas id="embers" aria-hidden="true"></canvas>
+ <div id="ticket">
+  <div class="ticket-inner">
+   <div id="filmLabel"></div><b id="filmTitle"></b>
+   <div id="filmStars"></div>
+   <div id="filmTotal"></div><strong id="filmUnit"></strong>
+   <div id="filmStamp"></div>
+  </div>
+ </div>
+ <div id="cabin" class="actor" aria-hidden="true"></div><div id="iris"></div>
+ <button id="skip"></button>
+</section>
+<dialog id="modal"><div class="top"><h2 id="heading"></h2><button id="close" class="orb"></button></div><div id="tabs"></div><div id="content"></div></dialog>
+<audio id="music" preload="none" src="audio/midnight.mp3" loop></audio>
+<audio id="rail" preload="auto" src="audio/rail.mp3"></audio>
+<audio id="punch" preload="auto" src="audio/ticket.mp3"></audio>
+<audio id="call" preload="auto" src="audio/meo.mp3"></audio>
+<script src="config.js"></script>
+<!-- ENV -->
+<script src="session.js"></script>
+<script src="performer.js"></script>
+<script src="cinema.js"></script>
+<script src="game.js"></script>
+</body></html>

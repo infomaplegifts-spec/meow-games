@@ -1,0 +1,25 @@
+{
+  "passed": 19,
+  "checks": [
+    "Desktop layout",
+    "Desktop initial exact calculator",
+    "Desktop net-loss calculator",
+    "Desktop actual local film",
+    "Desktop embedded board",
+    "Desktop costume",
+    "Desktop combination",
+    "Desktop transparent png",
+    "Desktop transparent svg",
+    "Mobile layout",
+    "Mobile initial exact calculator",
+    "Mobile net-loss calculator",
+    "Mobile actual local film",
+    "Mobile embedded board",
+    "Mobile costume",
+    "Mobile combination",
+    "Mobile transparent png",
+    "Mobile transparent svg",
+    "Runtime error check"
+  ],
+  "browser": "143.0.7499.0"
+}

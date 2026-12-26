@@ -1,0 +1,45 @@
+{
+  "books": 200000,
+  "frames": 341355,
+  "unique_first_boards": 200000,
+  "weight": 1000000000000,
+  "rtp": 0.963,
+  "nonzero": 0.413526667133,
+  "above_play": 0.190333723731,
+  "moon": 0.012142255676,
+  "cascades": 0.412256423108,
+  "sd": 24.247423684987954,
+  "max_x": 60000.0,
+  "max_probability": 6.6665e-08,
+  "distinct_amounts": 1088,
+  "tiers": {
+    "0": {
+      "min_x": 0.0,
+      "max_x": 200.0,
+      "probability": 0.987857744324,
+      "cap_probability": 3.1771988e-05,
+      "rtp_share": 0.7930008302400999
+    },
+    "3": {
+      "min_x": 0.3,
+      "max_x": 20000.0,
+      "probability": 0.008417451429,
+      "cap_probability": 1e-07,
+      "rtp_share": 0.0658536258364
+    },
+    "4": {
+      "min_x": 0.3,
+      "max_x": 40000.0,
+      "probability": 0.002672980926,
+      "cap_probability": 7.5e-08,
+      "rtp_share": 0.0533793931665
+    },
+    "5": {
+      "min_x": 0.3,
+      "max_x": 60000.0,
+      "probability": 0.001051823321,
+      "cap_probability": 6.6665e-08,
+      "rtp_share": 0.050766150757
+    }
+  }
+}

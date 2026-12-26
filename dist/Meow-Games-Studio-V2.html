@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meow Games — Le studio</title><link rel="icon" href="../game/art/mark.svg">
+<script>if(/(?:Headless)?Chrome\/(?:[0-9]{1,2}|1[0-2][0-9]|13[0-3])\./.test(navigator.userAgent))document.documentElement.style.fontFamily='Arial,sans-serif'</script><style>
+@font-face{font-family:Jost;src:url(../game/art/normal.woff2)}@font-face{font-family:Jost;src:url(../game/art/bold.woff2);font-weight:700}
+:root{--paper:#fff0cf;--ink:#071623;--ginger:#ff9b45;--aqua:#81ede5;--shade:#a6bfcb}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink);color:var(--paper);font:18px/1.45 Jost,Arial,sans-serif}body{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:none;background:transparent}a:hover,button:hover{filter:brightness(1.12)}img,video{display:block;max-width:100%}
+.main{max-width:1540px;margin:auto;padding:0 6vw}
+header{height:88px;display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;z-index:2}
+header img,footer img{width:150px}nav{display:flex;gap:34px;align-items:center}nav a,.eyebrow,.small,footer{font-size:.72rem;text-transform:uppercase;font-weight:700;letter-spacing:.15em}
+header button{font-size:.86rem;border:1px solid #f6e0ac96;border-radius:36px;padding:.65em 1.3em}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(38px,5.2vw,84px);letter-spacing:-.044em;line-height:1.04;margin:.32em 0 .42em}h3{font-size:clamp(23px,2.3vw,37px);letter-spacing:-.032em;line-height:1.12}
+p{color:#c3d1d7;font-size:clamp(16px,1.43vw,22px);max-width:47ch}em{font:italic 1.04em Georgia,serif;color:var(--ginger)}.eyebrow{color:var(--ginger);display:flex;align-items:center;gap:13px}.eyebrow:before{content:"";height:1px;width:36px;background:currentColor}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;min-height:min(89vh,74vw);padding-block:140px 105px;margin-top:-88px}
+.scene{position:absolute;inset:0;background:linear-gradient(0deg,#071623 0%,transparent 25%),linear-gradient(90deg,#041422fa 0%,#031328bc 32%,#06162300 68%),linear-gradient(#04142690,transparent 23%),url(../game/art/lake.webp) center 42%/cover;z-index:-4}
+.mascot{height:80%;position:absolute;bottom:6%;left:55%;filter:drop-shadow(0 18px 27px #02091699);z-index:-2;object-fit:contain}
+.hero .main{width:100%}
+h1{width:min(45vw,680px);margin:30px 0}
+.hero p{font-size:clamp(17px,1.5vw,24px);max-width:34ch;color:#fbefdf}
+.buttons{display:flex;align-items:center;gap:1.3em;margin-top:2em;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:1.6em;border-radius:3em;color:#241400;font-weight:700;font-size:clamp(16px,1.3vw,22px);padding:.86em 1.6em;background:linear-gradient(#ffc57d,#ff9d44);box-shadow:0 8px 35px #0004,inset 0 1px 2px #fff7}
+.cta span{font-size:.8em}.sub{border-bottom:1px solid #fef8cc82;padding:.15em 0;color:#ffe5ae}
+.note{font-size:.8rem;color:#b5c8d1;margin-top:1.2em}
+.story,.mechanics,.results{display:grid;grid-template-columns:1fr 1.22fr;gap:5.6vw;align-items:center;padding:85px 0;border-top:1px solid #bddad022}
+.story{grid-template-columns:1fr 1.23fr}
+.mechanics{grid-template-columns:1.35fr 1fr}
+.glass{position:relative;overflow:hidden;background:linear-gradient(150deg,#142e42,#0d1f2e);border-radius:18px;border:1px solid #7aaeba3f}
+video{width:100%;aspect-ratio:16/9}
+.rail{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1em 1.3em;font-size:.87rem}
+.rail span{color:var(--aqua);font-size:.68rem;letter-spacing:.12em;white-space:nowrap;font-weight:bold}
+.figure{margin:0}
+.examples{margin-top:2em;display:flex;gap:14px;align-items:flex-start}
+.examples img{width:65px;flex:none}
+.examples h3{font-size:1.17rem;margin-bottom:.27em}
+.examples p{font-size:.92rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin:2.2em 0 1.3em}
+.metric{padding:1em 0;border-top:1px solid #8ad9d26b}
+.metric strong{font-size:clamp(27px,3.2vw,51px);font-weight:700;letter-spacing:-.04em;display:block}
+.metric span{color:var(--shade);font-size:.95rem}
+.math{padding:86px 0;border-top:1px solid #bddad022}
+.math p{max-width:65ch}
+.results{padding:1.5em 0 .4em;border:0}
+.calc{padding:clamp(20px,3vw,44px)}
+.calc label{font-size:.94rem;display:flex;justify-content:space-between;align-items:center;gap:.7em}
+.calc output{color:var(--aqua);font-weight:bold}
+input{width:100%;accent-color:var(--aqua);margin:10px 0 1.7em;cursor:pointer}
+.value{color:#fff2cd;font-size:clamp(43px,5vw,68px);line-height:1.15;font-weight:700;letter-spacing:-.042em;margin:.2em 0}
+.track{width:100%;height:8px;border-radius:16px;background:#39849044;overflow:hidden;margin:.6em 0 1.1em}
+.track div{height:100%;background:var(--aqua)}
+.calc p{font-size:.89rem;color:#c8dbe5}
+.calc select{font:inherit;background:#081b29;border:1px solid #8abab7aa;border-radius:6px;padding:.56em;color:white;margin-bottom:1.3em;width:100%}
+.story p+p,.results p+p{margin-top:1em}
+.last{display:flex;align-items:center;justify-content:space-between;gap:3em;padding:46px 6vw;background:#112d3a;border-radius:16px}
+footer{margin-top:4em;padding:30px 0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #bddad047;color:#c6d7de;gap:20px}
+dialog{padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#071623;border:0;overflow:hidden;color:#fff;inset:0;margin:0}
+dialog>div{height:40px;background:#06101e;display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:0 3%;color:#ffe7bc}
+iframe{border:none;background:#071623;display:block;width:100%;height:calc(100% - 40px)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:860px){
+header{height:72px}header img,footer img{width:120px}nav a{display:none}header button{font-size:14px}
+.story,.mechanics,.results{grid-template-columns:1fr;padding:50px 0;gap:35px}
+.mechanics figure{order:2}.metrics{grid-template-columns:1fr 1fr}.math{padding:45px 0}.results{padding-bottom:0}.hero{min-height:80vh;margin-top:-72px;padding:122px 0 80px}.mascot{height:68%;left:54%;bottom:12%}.hero p{max-width:50%}.hero .eyebrow{font-size:.64rem}.hero h1{width:52vw}.cta{gap:12px}.last{flex-wrap:wrap;gap:20px}.scene{background-position:30% center}footer{font-size:10px}}
+@media(max-width:580px){
+.hero{padding:99px 0 35px;min-height:0;align-items:start}
+.hero h1{margin:10px auto;width:86vw}.hero p{font-size:16px;max-width:100%;margin-top:37vh}.hero .eyebrow{justify-content:center}.hero .eyebrow:before{display:none}
+.mascot{height:36vh;max-height:43%;left:39%;bottom:auto;top:calc(127px + 27vw)}
+.scene{background:linear-gradient(0deg,#071623 12%,#071623e6 26%,transparent 47%,#03101a42 80%,#03101af2),url(../game/art/lake.webp) 23% center/cover}
+.buttons{font-size:15px;gap:18px;margin-top:20px}.cta{font-size:15px;padding:.85em 1.13em}
+header button{font-size:13px}.rail{font-size:13px}.metric span{font-size:15px}.note{font-size:13px}.story,.mechanics,.math{padding:39px 0}.results{padding-top:15px}.examples img{width:53px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.dress{display:inline-flex;align-items:center;gap:12px;padding:10px 23px;font-size:.91rem;border:1px solid #62a4a4;border-radius:40px;background:#113344;color:#adfff4}
+.dress:hover{background:#154959}
+@media(max-width:580px){.mascot{left:50%;transform:translateX(-50%)}}
+</style></head>
+<body>
+<header class="main"><img src="../game/art/studio.svg" alt="Meow Games"><nav><a href="#studio">Le studio</a><a href="#mecanique">Le jeu</a><a href="#maths">Les chiffres</a><button class="go">Jouer à la démo</button></nav></header>
+<section class="hero"><div class="scene"></div><img class="mascot" alt="Méo, le chat roux au képi étoilé" src="../game/art/meo.webp"><div class="main">
+<div class="eyebrow">Meow Games &nbsp; / &nbsp; Voyage de nuit</div>
+<h1><img src="../game/art/title.webp" alt="Moonlight Express"></h1>
+<p>Minuit sonne au bord du lac. Méo salue les voyageurs. Dans un souffle de vapeur, le dernier train s’élance vers les aurores boréales.</p>
+<div class="buttons"><button class="cta go"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M0 0 12 7 0 14z"/></svg> Jouer à la démo</button><a class="sub" href="#studio">Voir le film</a></div>
+<div class="note">Crédits fictifs uniquement &nbsp;·&nbsp; Français et anglais</div></div></section>
+<main class="main"><section class="story" id="studio">
+<div><div class="eyebrow">Le studio</div><h2>Un chat roux.<br><em>Une étoile.</em></h2>
+<p>Tout a commencé avec une photo de Méo dans l’herbe. Il portait son harnais noir et regardait droit devant lui, comme s’il savait déjà où aller.</p>
+<p>On a gardé son regard et ses rayures. Son harnais est devenu un uniforme de chef de bord. L’étoile qui brille sur sa casquette se retrouve entre les oreilles du chat de notre logo.</p>
+<button id="atelier" class="dress">Habiller Méo &nbsp; ↗</button></div>
+<div class="glass"><video poster="../media/identity/Meow-Games.jpg" controls playsinline preload="none" aria-label="Démonstration du bonus Clair de lune" src="../media/identity/Moonlight-Express.mp4"></video><div class="rail"><b>Le billet de Méo</b><span>EXEMPLE CHOISI</span></div></div>
+</section>
+<section class="mechanics" id="mecanique">
+<figure class="figure glass"><img src="../media/identity/Grille.jpg" alt="Grille de cinq par quatre avec une voie turquoise"><div class="rail"><b>Grille de 5 × 4</b><span>9 SYMBOLES</span></div></figure>
+<div><div class="eyebrow">Moonlight Express</div><h2>Suivre <em>la voie.</em></h2>
+<div class="examples"><img alt="" src="../game/art/0.webp"><div><h3>Les groupes</h3><p>Quatre symboles identiques ou plus, reliés par les côtés, forment un groupe. Il disparaît et les symboles du haut prennent sa place.</p></div></div>
+<div class="examples"><img alt="" src="../game/art/6.webp"><div><h3>La voie turquoise</h3><p>Elle double d’abord la valeur de chaque groupe qu’elle touche. À chaque cascade, elle descend d’un cran et gagne un point, jusqu’à 10×.</p></div></div>
+<div class="examples"><img alt="" src="../game/art/8.webp"><div><h3>Les billets de Méo</h3><p>Sur la grille de départ, 3, 4 ou 5 lunes donnent respectivement 6, 9 ou 12 tours gratuits. Le billet multiplie tous les groupes du tour.</p></div></div>
+</div></section>
+<section class="math" id="maths"><div class="eyebrow">Le modèle mathématique</div><h2>Ce que disent <em>les chiffres.</em></h2>
+<p>Les 200 000 résultats ne sont pas équiprobables. Chaque calcul tient compte du poids attribué au résultat. Les contrôles ont aussi retracé les groupes, la gravité et le cumul des gains sur les 341 355 grilles.</p>
+<div class="metrics">
+<div class="metric"><strong>96,30 %</strong><span>Retour théorique</span></div>
+<div class="metric"><strong>41,35 %</strong><span>Tours avec un gain brut</span></div>
+<div class="metric"><strong>19,03 %</strong><span>Tours au-dessus de la mise</span></div>
+<div class="metric"><strong>1,21 %</strong><span>Tours avec bonus</span></div></div>
+<div class="results"><div><h3>Les séries à vide</h3><p style="margin-top:1em">Une seule séquence de dix tours a environ 0,48 % de chances de finir entièrement à zéro. Sur cent tours, une série de dix zéros peut commencer à plusieurs endroits.</p><p>Choisis la longueur de la série et le nombre de tours pour voir la différence. Une récupération partielle compte comme une perte nette, même si des crédits reviennent.</p>
+<p class="note">Calcul exact sous l’hypothèse de tirages indépendants avec remise. Le résultat précédent n’influence pas le suivant. La perte moyenne théorique est de 3,70 % du total des mises.</p></div>
+<div class="glass calc"><select aria-label="Type de série" id="kind"><option value="0.586473332867">Tours sans aucun gain</option><option value="0.735567944902">Tours en perte nette</option></select>
+<label>Nombre de tours <output id="n1"></output></label><input id="n" aria-label="Nombre de tours" type="range" min="20" max="300" value="100" step="5">
+<label>Longueur de la série <output id="k1"></output></label><input id="k" aria-label="Longueur de la série" type="range" min="3" max="20" value="10">
+<div class="value" aria-live="polite"></div><div class="track"><div></div></div><p id="result"></p></div></div>
+</section>
+<div class="last"><div><div class="eyebrow">En mémoire de Méo</div><h3 style="margin-top:.5em">Le train est à quai.</h3></div><button class="cta go"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M0 0 12 7 0 14z"/></svg> Ouvrir le jeu</button></div>
+<footer><img src="../game/art/studio.svg" alt="Meow Games"><span>Version 2.0 &nbsp; / &nbsp; Démo locale &nbsp; / &nbsp; 2026</span></footer></main>
+<dialog><div><span id="where">MEOW GAMES &nbsp; / &nbsp; DÉMO</span><button id="back">Retour au studio &nbsp; ✕</button></div><iframe title="Moonlight Express"></iframe></dialog>
+<script>
+const q=s=>document.querySelector(s);
+function compute(){
+const n=Number(q('#n').value),k=Number(q('#k').value),p=Number(q('#kind').value);
+let a=Array(k).fill(0);a[0]=1;
+const sum=()=>a.reduce((x,y)=>x+y,0);
+for(let i=0;i<n;i++)a=[sum()*(1-p),...a.slice(0,-1).map(x=>x*p)];
+const val=(1-sum())*100;
+q('#n1').value=n;q('#k1').value=k;
+q('.value').textContent=(val>99.995?'> 99,99':val<.005?'< 0,01':val.toFixed(2).replace('.',','))+' %';
+q('.track div').style.width=val+'%';
+q('#result').textContent='Probabilité de rencontrer au moins une série de '+k+' '+q('#kind').selectedOptions[0].text.toLowerCase()+' sur '+n+' tours.';
+}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=compute);compute();
+const modal=q('dialog'),f=q('iframe');
+function openStudioPage(title,data){
+  q('video').pause();q('#where').textContent='MEOW GAMES  /  '+title;f.title=title;
+  modal.showModal();f.src=data;
+}
+q('#atelier').onclick=()=>openStudioPage('ATELIER','Meo-Atelier.html');
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{
+ openStudioPage('DÉMO','Moonlight-Express-V2.html');
+});
+q('#back').onclick=()=>modal.close();modal.onclose=()=>{f.src='about:blank'};
+</script></body></html>
+
+<!--
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
